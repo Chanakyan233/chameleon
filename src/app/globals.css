@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2b2620;
+  --cream: #fff8ec;
+  --coral: #ff6b57;
+  --sun: #ffc53d;
+  --teal: #2bb3a3;
+  --sky: #4a8fe7;
+  --grape: #8b6fd6;
+  --hunter: #e8432e;
+  --hider: #1e9e6a;
+}
+html.cb-safe {
+  --hunter: #d55e00;
+  --hider: #0072b2;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  color: var(--ink);
+  background: #8ec3c9;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  user-select: none;
+}
+input,
+textarea {
+  user-select: text;
+}
+
+.panel {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(43, 38, 32, 0.35);
+}
+.hud {
+  background: rgba(255, 248, 236, 0.93);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 rgba(43, 38, 32, 0.35);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--ink);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-coral {
+  background: var(--coral);
+  color: #fff;
+}
+.btn-sun {
+  background: var(--sun);
+}
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+.btn-sky {
+  background: var(--sky);
+  color: #fff;
+}
+.btn-grape {
+  background: var(--grape);
+  color: #fff;
+}
+.btn-on {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-sm {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+  border-width: 2px;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.input {
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.45rem 0.7rem;
+  outline: none;
+  min-width: 0;
+}
+.input:focus {
+  box-shadow: 0 0 0 3px var(--sun);
+}
+.title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgba(43, 38, 32, 0.2);
+}
+.card {
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+.scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 0.25s ease-out both;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+.wobble {
+  animation: wobble 3s ease-in-out infinite;
+}
+.menu-list > * {
+  animation: pop 0.35s ease-out both;
+}
