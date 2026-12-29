@@ -15,7 +15,7 @@ export function ChatBox({ compact, onSent }: { compact?: boolean; onSent?: () =>
   const [text, setText] = useState("");
   const [quick, setQuick] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ block: "nearest" }), [chat.length]);
+ useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [chat.length]);
   const send = (t: string) => {
     if (!t.trim()) return onSent?.();
     net.send({ t: "chat", text: t });
