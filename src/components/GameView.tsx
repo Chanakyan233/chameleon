@@ -189,7 +189,7 @@ export default function GameView() {
   }, [room, game]);
 
   const overlay = pause || settingsOpen || chatOpen || showResults || invite || !!person || identify.length > 0;
-  useEffect(() => game?.setUiOpen(overlay), [overlay, game]);
+  useEffect(() => { game?.setUiOpen(overlay); }, [overlay, game]);
 
   useEffect(() => {
     if (minimap.current) game?.drawMinimap(minimap.current);
